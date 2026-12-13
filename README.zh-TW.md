@@ -474,3 +474,5 @@ GNU Affero General Public License v3.0 或更新版本。參見 [LICENSE](LICENS
 ## 搜尋關鍵字
 
 MnemeGraph、mneme graph、MCP 記憶伺服器、Model Context Protocol、程式碼圖譜 MCP、code index、context engineering、上下文包、Token 節省、減少 Token、代理記憶、AI 代理記憶、長期記憶、分層記憶、專案記憶、記憶合併、程式碼庫記憶、本地 RAG、程式碼 RAG、SQLite FTS5、Python 程式碼圖譜、Claude Code 記憶、Claude Code MCP、Cursor 記憶、Cursor MCP、Qoder MCP、Qoder 記憶、Codex MCP、OpenCode MCP、Gemini CLI MCP、VS Code MCP、GitHub Copilot MCP、編碼代理工具、開發者生產力、倉庫索引、符號搜尋、影響分析、呼叫圖、依賴圖、AST 索引、離線編碼助理、零依賴 MCP、AGPL 開發工具、SuperMemory 替代方案、codegraph 替代方案、TencentDB agent memory 替代方案。
+
+簡體中文關鍵字：代码图谱、代码索引、智能体记忆、长期记忆、上下文压缩、节省 Token、代码搜索、MCP 记忆服务器、本地优先。

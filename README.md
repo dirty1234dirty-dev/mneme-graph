@@ -474,3 +474,5 @@ If you run a modified version as a network service, the AGPL requires you to off
 ## Search terms
 
 MnemeGraph, mneme graph, MCP memory server, model context protocol, code graph MCP, code index, context engineering, context pack, token reduction, token savings, fewer tokens, agent memory, AI agent memory, long-term memory, layered memory, project memory, memory consolidation, codebase memory, local-first RAG, RAG for code, SQLite FTS5, Python code graph, Claude Code memory, Claude Code MCP, Cursor memory, Cursor MCP, Qoder MCP, Qoder memory, Codex MCP, OpenCode MCP, Gemini CLI MCP, VS Code MCP, GitHub Copilot MCP, coding agent tools, developer productivity, repository indexing, symbol search, impact analysis, call graph, dependency graph, AST index, offline coding assistant, zero dependency MCP, AGPL developer tools, SuperMemory alternative, codegraph alternative, TencentDB agent memory alternative.
+
+Chinese search terms: 代码图谱, 代碼圖譜, 代码索引, 代碼索引, 智能体记忆, 智能體記憶, 长期记忆, 長期記憶, 上下文压缩, 上下文壓縮, 节省 Token, 節省 Token, 代码搜索, 程式碼搜尋, MCP 记忆服务器, MCP 記憶伺服器, 本地优先, 本地優先.
