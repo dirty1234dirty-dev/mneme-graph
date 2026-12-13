@@ -1,0 +1,25 @@
+name: mneme-graph setup
+description: Install mneme-graph from the action checkout and verify the mneme CLI and the mneme-mcp stdio server module.
+author: OLITHM
+branding:
+  icon: database
+  color: blue
+inputs:
+  python-version:
+    description: Python version used to install and run mneme-graph.
+    required: false
+    default: "3.11"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install and verify
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m pip install --upgrade pip
+        python -m pip install "${GITHUB_ACTION_PATH}"
+        mneme --help > /dev/null
+        python -c "import mneme_graph.mcp_server; print('mneme-mcp module available')"
