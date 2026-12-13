@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/dirty1234dirty-dev/mneme-graph/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dirty1234dirty-dev/mneme-graph/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/dirty1234dirty-dev/mneme-graph/releases"><img alt="最新版本" src="https://img.shields.io/github/v/release/dirty1234dirty-dev/mneme-graph"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776AB">
   <img alt="零依賴" src="https://img.shields.io/badge/dependencies-0-48e0bf">
   <img alt="MCP stdio" src="https://img.shields.io/badge/MCP-9%20tools-48e0bf">
