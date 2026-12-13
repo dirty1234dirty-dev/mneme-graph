@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
+  <a href="#以-github-action-使用">GitHub Action</a> ·
   <a href="#连接客户端">客户端设置</a> ·
   <a href="#基准测试">基准测试</a> ·
   <a href="#文档">文档</a> ·
@@ -29,7 +30,7 @@
   <img alt="MCP stdio" src="https://img.shields.io/badge/MCP-9%20tools-48e0bf">
   <img alt="7 个客户端适配器" src="https://img.shields.io/badge/clients-7-ffb86b">
   <img alt="节省 92.5% Token" src="https://img.shields.io/badge/tokens-92.5%25%20fewer-48e0bf">
-  <img alt="34 项测试" src="https://img.shields.io/badge/tests-34%20passing-48e0bf">
+  <img alt="38 项测试" src="https://img.shields.io/badge/tests-38%20passing-48e0bf">
   <img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-9b8cff">
 </p>
 
@@ -205,6 +206,54 @@ Repo: my-service | Budget: ~1200 tok | Retrieval: code graph + layered memory
 
 _2 symbols, ~457 tokens. Use mneme_impact for callers/callees and mneme_remember for decisions._
 ```
+
+---
+
+## 以 GitHub Action 使用
+
+仓库根目录本身就是一个复合式 GitHub Action。它直接从 Action 的 checkout 运行 MnemeGraph，除了 Python 之外不需要安装任何东西；工作流可以建立索引、搜索，或生成受预算限制的 context pack，交给后续步骤使用。
+
+```yaml
+name: Context pack
+on: [push]
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: mneme
+        uses: dirty1234dirty-dev/mneme-graph@v1.1.0
+        with:
+          command: pack
+          query: token budget enforcement in the packer
+          budget: "400"
+      - name: Show the budget
+        env:
+          TOKENS: ${{ steps.mneme.outputs.tokens }}
+          BUDGET: ${{ steps.mneme.outputs.budget }}
+        run: echo "pack used $TOKENS of $BUDGET tokens"
+```
+
+| 输入 | 默认 | 用途 |
+| --- | --- | --- |
+| `command` | `pack` | `pack`、`index`、`search`、`impact` 或 `status`。 |
+| `query` | — | `pack` 的任务、`search` 的查询，或 `impact` 的符号。 |
+| `budget` | `1200` | Pack 的 Token 预算，100–32000。 |
+| `depth` | `2` | `impact` 的调用深度，1–8。 |
+| `limit` | `10` | `search` 的最大命中数，1–100。 |
+| `working-directory` | `.` | 工作区内的仓库子目录。 |
+| `python-version` | `3.12` | Action 使用的 Python，3.9 以上。 |
+
+| 输出 | 内容 |
+| --- | --- |
+| `command` | 实际执行的命令。 |
+| `result` | CLI 的完整 JSON 结果；`pack` 会在 `text` 中包含 Markdown pack。 |
+| `tokens` | Pack 使用的 Token；其他命令为空。 |
+| `budget` | 请求的 pack 预算；其他命令为空。 |
+
+每次运行也会在工作流页面写入简短的 Markdown 摘要。索引位于工作区的 `.mneme/`；请将它加入 `.gitignore`，或在两次运行之间缓存。Action 只需要 `contents: read` 权限。
 
 ---
 
@@ -434,6 +483,7 @@ Agents / IDE clients
 | [docs/MEMORY.md](docs/MEMORY.md) | 层级、评分、去重、合并、归档。 |
 | [docs/CLIENTS.md](docs/CLIENTS.md) | 各客户端路径、条目格式、备份、故障排查。 |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | 语料、任务、Token 模型、结果、复现。 |
+| [以 GitHub Action 使用](#以-github-action-使用) | Action 输入、输出与工作流示例。 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本记录。 |
 
 README 另有 [English](README.md) 与 [繁體中文](README.zh-TW.md) 版本。
@@ -474,6 +524,6 @@ GNU Affero General Public License v3.0 或更新版本。参见 [LICENSE](LICENS
 
 ## 搜索关键词
 
-MnemeGraph、mneme graph、MCP 记忆服务器、Model Context Protocol、代码图谱 MCP、code index、context engineering、上下文包、Token 节省、减少 Token、代理记忆、AI 代理记忆、长期记忆、分层记忆、项目记忆、记忆合并、代码库记忆、本地 RAG、代码 RAG、SQLite FTS5、Python 代码图谱、Claude Code 记忆、Claude Code MCP、Cursor 记忆、Cursor MCP、Qoder MCP、Qoder 记忆、Codex MCP、OpenCode MCP、Gemini CLI MCP、VS Code MCP、GitHub Copilot MCP、编码代理工具、开发者生产力、仓库索引、符号搜索、影响分析、调用图、依赖图、AST 索引、离线编码助手、零依赖 MCP、AGPL 开发工具、SuperMemory 替代方案。
+MnemeGraph、mneme graph、MCP 记忆服务器、Model Context Protocol、代码图谱 MCP、code index、context engineering、上下文包、Token 节省、减少 Token、代理记忆、AI 代理记忆、长期记忆、分层记忆、项目记忆、记忆合并、代码库记忆、本地 RAG、代码 RAG、SQLite FTS5、Python 代码图谱、Claude Code 记忆、Claude Code MCP、Cursor 记忆、Cursor MCP、Qoder MCP、Qoder 记忆、Codex MCP、OpenCode MCP、Gemini CLI MCP、VS Code MCP、GitHub Copilot MCP、编码代理工具、开发者生产力、仓库索引、符号搜索、影响分析、调用图、依赖图、AST 索引、离线编码助手、零依赖 MCP、AGPL 开发工具、GitHub Action、GitHub Marketplace、CI 上下文包、GitHub Actions 代码索引、SuperMemory 替代方案。
 
 繁體中文關鍵字：代碼圖譜、代碼索引、智能體記憶、長期記憶、上下文壓縮、節省 Token、程式碼搜尋、MCP 記憶伺服器、本地優先。

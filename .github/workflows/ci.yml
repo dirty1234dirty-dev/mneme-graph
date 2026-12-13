@@ -46,6 +46,46 @@ jobs:
       - name: Validate benchmark invariants
         run: python benchmarks/check_results.py
 
+  action:
+    name: Composite action self-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Index with the action
+        id: index
+        uses: ./
+        with:
+          command: index
+      - name: Build a context pack with the action
+        id: pack
+        uses: ./
+        with:
+          command: pack
+          query: token budget enforcement
+          budget: "400"
+      - name: Check action outputs
+        env:
+          INDEX_RESULT: ${{ steps.index.outputs.result }}
+          PACK_RESULT: ${{ steps.pack.outputs.result }}
+          TOKENS: ${{ steps.pack.outputs.tokens }}
+          BUDGET: ${{ steps.pack.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          indexed = json.loads(os.environ["INDEX_RESULT"])
+          packed = json.loads(os.environ["PACK_RESULT"])
+          assert indexed["counts"]["files"] > 0, indexed
+          assert indexed["counts"]["symbols"] > 0, indexed
+          assert int(os.environ["BUDGET"]) == 400
+          assert int(os.environ["TOKENS"]) <= 400
+          assert packed["budget"] == 400
+          assert packed["tokens"] <= packed["budget"]
+          assert "MnemeGraph context pack" in packed["text"]
+          print("action self-test passed:", packed["tokens"], "tokens")
+          PY
+
   package:
     name: Install from wheel and run
     runs-on: ubuntu-latest

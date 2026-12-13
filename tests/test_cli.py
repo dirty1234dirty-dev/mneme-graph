@@ -8,6 +8,8 @@ from pathlib import Path
 
 from tests.support import Repo
 
+from mneme_graph.config import VERSION
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -87,7 +89,7 @@ class CLITests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             result = run_cli(repo.root, "--version")
             self.assertEqual(result.returncode, 0)
-            self.assertIn("1.0.0", result.stdout)
+            self.assertIn(VERSION, result.stdout)
 
     def test_install_dry_run(self) -> None:
         with Repo() as repo:

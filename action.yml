@@ -1,25 +1,71 @@
-name: mneme-graph setup
-description: Install mneme-graph from the action checkout and verify the mneme CLI and the mneme-mcp stdio server module.
-author: OLITHM
+name: MnemeGraph Context Pack
+description: Index a repository, recall its memory, and emit token-budgeted context packs for coding agents.
+author: MnemeGraph contributors
+
 branding:
   icon: database
-  color: blue
+  color: purple
+
 inputs:
-  python-version:
-    description: Python version used to install and run mneme-graph.
+  command:
+    description: Operation to run - pack, index, search, impact, or status.
     required: false
-    default: "3.11"
+    default: pack
+  query:
+    description: Task for pack, query for search, or symbol for impact. Ignored by index and status.
+    required: false
+    default: ""
+  budget:
+    description: Token budget for pack, from 100 to 32000.
+    required: false
+    default: "1200"
+  depth:
+    description: Call depth for impact, from 1 to 8.
+    required: false
+    default: "2"
+  limit:
+    description: Maximum hits for search, from 1 to 100.
+    required: false
+    default: "10"
+  working-directory:
+    description: Repository subdirectory to index, relative to the workspace.
+    required: false
+    default: "."
+  python-version:
+    description: Python version that runs MnemeGraph, 3.9 or newer.
+    required: false
+    default: "3.12"
+
+outputs:
+  command:
+    description: The command that ran.
+    value: ${{ steps.mneme.outputs.command }}
+  result:
+    description: JSON result from the MnemeGraph CLI.
+    value: ${{ steps.mneme.outputs.result }}
+  tokens:
+    description: Tokens used by a pack. Empty for other commands.
+    value: ${{ steps.mneme.outputs.tokens }}
+  budget:
+    description: Token budget requested for a pack. Empty for other commands.
+    value: ${{ steps.mneme.outputs.budget }}
+
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - name: Set up Python
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ inputs.python-version }}
-    - name: Install and verify
+    - name: Run MnemeGraph
+      id: mneme
       shell: bash
-      run: |
-        set -euo pipefail
-        python -m pip install --upgrade pip
-        python -m pip install "${GITHUB_ACTION_PATH}"
-        mneme --help > /dev/null
-        python -c "import mneme_graph.mcp_server; print('mneme-mcp module available')"
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_QUERY: ${{ inputs.query }}
+        INPUT_BUDGET: ${{ inputs.budget }}
+        INPUT_DEPTH: ${{ inputs.depth }}
+        INPUT_LIMIT: ${{ inputs.limit }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        PYTHONIOENCODING: utf-8
+      run: python "$GITHUB_ACTION_PATH/scripts/action_entry.py"

@@ -9,6 +9,7 @@ A local code graph, layered project memory, and hard token budgets behind one MC
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#use-as-a-github-action">GitHub Action</a> ·
   <a href="#connect-a-client">Client setup</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#documentation">Docs</a> ·
@@ -29,7 +30,7 @@ A local code graph, layered project memory, and hard token budgets behind one MC
   <img alt="MCP stdio" src="https://img.shields.io/badge/MCP-9%20tools-48e0bf">
   <img alt="7 client adapters" src="https://img.shields.io/badge/clients-7-ffb86b">
   <img alt="92.5% fewer tokens" src="https://img.shields.io/badge/tokens-92.5%25%20fewer-48e0bf">
-  <img alt="34 tests" src="https://img.shields.io/badge/tests-34%20passing-48e0bf">
+  <img alt="38 tests" src="https://img.shields.io/badge/tests-38%20passing-48e0bf">
   <img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-9b8cff">
 </p>
 
@@ -205,6 +206,54 @@ Repo: my-service | Budget: ~1200 tok | Retrieval: code graph + layered memory
 
 _2 symbols, ~457 tokens. Use mneme_impact for callers/callees and mneme_remember for decisions._
 ```
+
+---
+
+## Use as a GitHub Action
+
+The repository root is a composite GitHub Action. It runs MnemeGraph straight from the action checkout with nothing to install beyond Python, so a workflow can index a repository, search it, or build a bounded context pack and hand the result to later steps.
+
+```yaml
+name: Context pack
+on: [push]
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: mneme
+        uses: dirty1234dirty-dev/mneme-graph@v1.1.0
+        with:
+          command: pack
+          query: token budget enforcement in the packer
+          budget: "400"
+      - name: Show the budget
+        env:
+          TOKENS: ${{ steps.mneme.outputs.tokens }}
+          BUDGET: ${{ steps.mneme.outputs.budget }}
+        run: echo "pack used $TOKENS of $BUDGET tokens"
+```
+
+| Input | Default | Purpose |
+| --- | --- | --- |
+| `command` | `pack` | `pack`, `index`, `search`, `impact`, or `status`. |
+| `query` | — | Task for `pack`, query for `search`, symbol for `impact`. |
+| `budget` | `1200` | Pack token budget, 100–32000. |
+| `depth` | `2` | Call depth for `impact`, 1–8. |
+| `limit` | `10` | Maximum hits for `search`, 1–100. |
+| `working-directory` | `.` | Repository subdirectory inside the workspace. |
+| `python-version` | `3.12` | Python used by the action, 3.9 or newer. |
+
+| Output | Contents |
+| --- | --- |
+| `command` | The command that ran. |
+| `result` | Full JSON result from the CLI. For `pack`, includes the Markdown pack in `text`. |
+| `tokens` | Tokens used by the pack; empty for other commands. |
+| `budget` | Requested pack budget; empty for other commands. |
+
+Every run also writes a short Markdown summary to the job page. The index lives in `.mneme/` inside the workspace; add it to `.gitignore` or cache it between runs. The action needs only `contents: read`.
 
 ---
 
@@ -434,6 +483,7 @@ Report vulnerabilities privately through GitHub Security Advisories. See [SECURI
 | [docs/MEMORY.md](docs/MEMORY.md) | Layers, scoring, dedupe, consolidation, archival. |
 | [docs/CLIENTS.md](docs/CLIENTS.md) | Per-client paths, entry shapes, backups, troubleshooting. |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Corpus, tasks, token model, results, reproduction. |
+| [Use as a GitHub Action](#use-as-a-github-action) | Action inputs, outputs, and a workflow example. |
 | [CHANGELOG.md](CHANGELOG.md) | Release history. |
 
 The README is also available in [繁體中文](README.zh-TW.md) and [简体中文](README.zh-CN.md).
@@ -474,6 +524,6 @@ If you run a modified version as a network service, the AGPL requires you to off
 
 ## Search terms
 
-MnemeGraph, mneme graph, MCP memory server, model context protocol, code graph MCP, code index, context engineering, context pack, token reduction, token savings, fewer tokens, agent memory, AI agent memory, long-term memory, layered memory, project memory, memory consolidation, codebase memory, local-first RAG, RAG for code, SQLite FTS5, Python code graph, Claude Code memory, Claude Code MCP, Cursor memory, Cursor MCP, Qoder MCP, Qoder memory, Codex MCP, OpenCode MCP, Gemini CLI MCP, VS Code MCP, GitHub Copilot MCP, coding agent tools, developer productivity, repository indexing, symbol search, impact analysis, call graph, dependency graph, AST index, offline coding assistant, zero dependency MCP, AGPL developer tools, SuperMemory alternative.
+MnemeGraph, mneme graph, MCP memory server, model context protocol, code graph MCP, code index, context engineering, context pack, token reduction, token savings, fewer tokens, agent memory, AI agent memory, long-term memory, layered memory, project memory, memory consolidation, codebase memory, local-first RAG, RAG for code, SQLite FTS5, Python code graph, Claude Code memory, Claude Code MCP, Cursor memory, Cursor MCP, Qoder MCP, Qoder memory, Codex MCP, OpenCode MCP, Gemini CLI MCP, VS Code MCP, GitHub Copilot MCP, coding agent tools, developer productivity, repository indexing, symbol search, impact analysis, call graph, dependency graph, AST index, offline coding assistant, zero dependency MCP, AGPL developer tools, GitHub Action, GitHub Marketplace, CI context pack, workflow code index, SuperMemory alternative.
 
 Chinese search terms: 代码图谱, 代碼圖譜, 代码索引, 代碼索引, 智能体记忆, 智能體記憶, 长期记忆, 長期記憶, 上下文压缩, 上下文壓縮, 节省 Token, 節省 Token, 代码搜索, 程式碼搜尋, MCP 记忆服务器, MCP 記憶伺服器, 本地优先, 本地優先.

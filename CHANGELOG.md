@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-13
+
+GitHub Marketplace release: the repository now ships a composite GitHub Action that wraps the CLI, so workflows can index a repository and emit token-budgeted context packs without a separate install.
+
+### Added
+
+- **Composite GitHub Action** (`action.yml` at the repository root) with `command`, `query`, `budget`, `depth`, `limit`, `working-directory`, and `python-version` inputs, plus `command`, `result`, `tokens`, and `budget` outputs. Commands: `pack`, `index`, `search`, `impact`, `status`.
+- **Action entry point** (`scripts/action_entry.py`) that validates inputs, rejects `working-directory` escapes, runs the CLI in-process, writes `GITHUB_OUTPUT`, and renders a Markdown job summary with the pack text or result table.
+- **Action tests** (`tests/test_action_entry.py`) covering pack outputs, index/search/status/impact, validation failures, and CLI exit-code propagation, and a `Composite action self-test` CI job that runs the action twice with `uses: ./`.
+- **README section** "Use as a GitHub Action" in English, Traditional Chinese, and Simplified Chinese.
+
+### Changed
+
+- Version bumped to 1.1.0.
+
 ## [1.0.0] - 2026-12-13
 
 First public release of MnemeGraph: a local-first code graph, layered memory, and token-budgeted context packs for coding agents.
@@ -26,4 +41,5 @@ First public release of MnemeGraph: a local-first code graph, layered memory, an
 - The installer writes only the `mneme-graph` entry (or the marked Codex block) and backs up touched configs first.
 - `forget` archives records; it does not erase database bytes.
 
+[1.1.0]: https://github.com/dirty1234dirty-dev/mneme-graph/releases/tag/v1.1.0
 [1.0.0]: https://github.com/dirty1234dirty-dev/mneme-graph/releases/tag/v1.0.0
