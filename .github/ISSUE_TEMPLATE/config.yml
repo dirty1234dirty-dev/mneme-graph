@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and design discussion
+    url: https://github.com/dirty1234dirty-dev/mneme-graph/discussions
+    about: Ask usage questions or discuss a design before opening an issue.
+  - name: Security vulnerability
+    url: https://github.com/dirty1234dirty-dev/mneme-graph/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.

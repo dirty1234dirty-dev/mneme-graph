@@ -1,0 +1,29 @@
+# MnemeGraph local state
+.mneme/
+*.mneme-bak-*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scratch
+*.tmp
+*.log
+benchmarks/*.tmp.json

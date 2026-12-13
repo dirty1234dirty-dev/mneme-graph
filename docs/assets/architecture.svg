@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">MnemeGraph architecture</title>
+  <desc id="archDesc">Clients call an MCP server or CLI; the core indexes code, packs context, keeps layered memory, and writes to local SQLite.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#153056" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#090f1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#48e0bf"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#48e0bf" fill-opacity=".8"/>
+    </marker>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#2e4a74" opacity=".28"/>
+    </pattern>
+    <style>
+      .kicker { font: 700 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; letter-spacing: 3px; }
+      .title { font: 750 48px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f7ff; letter-spacing: -1.2px; }
+      .sub { font: 400 17px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #93a6c6; }
+      .band { fill: #0d172b; stroke: #213553; }
+      .bandlabel { font: 700 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6f85a8; letter-spacing: 2.2px; }
+      .pill { font: 600 14px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #dbe8ff; }
+      .cardtitle { font: 700 20px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef5ff; }
+      .cardbody { font: 400 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #92a5c5; }
+      .mono { font: 500 13px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #48e0bf; }
+      .tiny { font: 500 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7f94b6; }
+      .icon { fill: #10213a; stroke: #2d4a71; }
+      .iconline { stroke: #48e0bf; stroke-width: 2; fill: none; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1050" fill="#090f1e"/>
+  <rect width="1600" height="1050" fill="url(#glow)"/>
+  <rect width="1600" height="1050" fill="url(#dots)"/>
+  <rect x="48" y="40" width="1504" height="970" rx="30" fill="none" stroke="#1b2b47"/>
+
+  <text x="80" y="106" class="kicker">SYSTEM MAP</text>
+  <text x="80" y="160" class="title">One local core, every coding client</text>
+  <text x="80" y="190" class="sub">A small SQLite-backed graph and memory engine behind MCP stdio and a zero-dependency CLI.</text>
+
+  <rect x="80" y="222" width="1440" height="108" rx="22" class="band"/>
+  <text x="104" y="250" class="bandlabel">AGENTS / IDE CLIENTS</text>
+  <g>
+    <rect x="104" y="264" width="182" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="195" y="290" class="pill" text-anchor="middle">Claude Code</text>
+    <rect x="298" y="264" width="140" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="368" y="290" class="pill" text-anchor="middle">Qoder</text>
+    <rect x="450" y="264" width="140" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="520" y="290" class="pill" text-anchor="middle">Cursor</text>
+    <rect x="602" y="264" width="140" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="672" y="290" class="pill" text-anchor="middle">Codex</text>
+    <rect x="754" y="264" width="170" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="839" y="290" class="pill" text-anchor="middle">Gemini CLI</text>
+    <rect x="936" y="264" width="150" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="1011" y="290" class="pill" text-anchor="middle">VS Code</text>
+    <rect x="1098" y="264" width="170" height="42" rx="12" fill="#122541" stroke="#2b466b"/>
+    <text x="1183" y="290" class="pill" text-anchor="middle">OpenCode</text>
+    <rect x="1280" y="264" width="214" height="42" rx="12" fill="#102a31" stroke="#2b5d58"/>
+    <text x="1387" y="290" class="pill" text-anchor="middle">Any MCP client</text>
+  </g>
+
+  <line x1="260" y1="330" x2="260" y2="356" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="800" y1="330" x2="800" y2="356" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="1340" y1="330" x2="1340" y2="356" class="iconline" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="360" width="760" height="78" rx="18" fill="#0e1d34" stroke="#2b4a72"/>
+  <text x="104" y="389" class="cardtitle">MCP stdio server</text>
+  <text x="104" y="415" class="cardbody">JSON-RPC 2.0 · 9 tools · protocol negotiation · auto-sync on access</text>
+  <rect x="860" y="360" width="660" height="78" rx="18" fill="#0e1d34" stroke="#2b4a72"/>
+  <text x="884" y="389" class="cardtitle">CLI + installer</text>
+  <text x="884" y="415" class="cardbody">index · pack · impact · remember · install · doctor</text>
+
+  <text x="80" y="466" class="bandlabel">CORE · PYTHON 3.9+ · STDLIB ONLY</text>
+
+  <line x1="360" y1="438" x2="360" y2="500" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="700" y1="438" x2="700" y2="500" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="1050" y1="438" x2="1050" y2="500" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="1400" y1="438" x2="1400" y2="500" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="80" y="508" width="338" height="214" rx="22" fill="#101a30" stroke="#263d5e"/>
+    <rect x="108" y="536" width="44" height="44" rx="12" class="icon"/>
+    <path d="M118 552 L132 552 L138 562 L132 572 L118 572 L112 562 Z M138 562 L152 562" class="iconline"/>
+    <text x="168" y="564" class="cardtitle">Code graph</text>
+    <text x="108" y="612" class="cardbody">Python ast + 17 language heuristics</text>
+    <text x="108" y="640" class="cardbody">size · mtime · SHA-256 skip</text>
+    <text x="108" y="668" class="cardbody">call + import edges · FTS5</text>
+    <text x="108" y="700" class="tiny">incremental by default</text>
+  </g>
+
+  <g>
+    <rect x="446" y="508" width="338" height="214" rx="22" fill="#101a30" stroke="#263d5e"/>
+    <rect x="474" y="536" width="44" height="44" rx="12" class="icon"/>
+    <path d="M484 566 L498 550 L512 566 M490 566 L498 558 L506 566" class="iconline"/>
+    <text x="534" y="564" class="cardtitle">Context packer</text>
+    <text x="474" y="612" class="cardbody">ranked seeds from graph search</text>
+    <text x="474" y="640" class="cardbody">1-hop callers / callees</text>
+    <text x="474" y="668" class="cardbody">hard token budget, footer included</text>
+    <text x="474" y="700" class="tiny">~92% fewer tokens vs grep+read</text>
+  </g>
+
+  <g>
+    <rect x="812" y="508" width="338" height="214" rx="22" fill="#101a30" stroke="#263d5e"/>
+    <rect x="840" y="536" width="44" height="44" rx="12" class="icon"/>
+    <path d="M852 548 L872 548 L872 568 L852 568 Z M852 556 L872 556 M852 561 L872 561" class="iconline"/>
+    <text x="900" y="564" class="cardtitle">Layered memory</text>
+    <text x="840" y="612" class="cardbody">L0 episode → L3 SOP / skill</text>
+    <text x="840" y="640" class="cardbody">body-hash dedupe + merge</text>
+    <text x="840" y="668" class="cardbody">recall scoring · consolidate</text>
+    <text x="840" y="700" class="tiny">archive, never hard-delete</text>
+  </g>
+
+  <g>
+    <rect x="1178" y="508" width="338" height="214" rx="22" fill="#101a30" stroke="#263d5e"/>
+    <rect x="1206" y="536" width="44" height="44" rx="12" class="icon"/>
+    <path d="M1220 570 L1220 550 M1234 570 L1234 550 M1215 550 L1239 550 M1217 570 L1237 570" class="iconline"/>
+    <text x="1266" y="564" class="cardtitle">Installer</text>
+    <text x="1206" y="612" class="cardbody">Qoder · Claude · Cursor · Codex</text>
+    <text x="1206" y="640" class="cardbody">VS Code · OpenCode · Gemini</text>
+    <text x="1206" y="668" class="cardbody">idempotent JSON / TOML writes</text>
+    <text x="1206" y="700" class="tiny">timestamped backups</text>
+  </g>
+
+  <line x1="249" y1="722" x2="249" y2="748" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="615" y1="722" x2="615" y2="748" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="981" y1="722" x2="981" y2="748" class="iconline" marker-end="url(#arrow)"/>
+  <line x1="1347" y1="722" x2="1347" y2="748" class="iconline" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="756" width="1440" height="98" rx="20" fill="#0c1b2d" stroke="#285a5c"/>
+  <text x="106" y="788" class="bandlabel">STORAGE · ONE PORTABLE FILE</text>
+  <text x="106" y="821" class="cardtitle">SQLite WAL + FTS5</text>
+  <text x="106" y="842" class="mono">.mneme/mneme.db</text>
+  <text x="700" y="803" class="cardbody">files · symbols · import / call edges · memories</text>
+  <text x="700" y="829" class="cardbody">foreign keys · hash indexes · FTS5 with LIKE fallback</text>
+  <text x="1400" y="821" class="tiny" text-anchor="end">gitignored by default</text>
+
+  <rect x="80" y="876" width="650" height="86" rx="18" fill="#0d172b" stroke="#213553"/>
+  <text x="104" y="906" class="cardtitle">Your repository</text>
+  <text x="104" y="932" class="cardbody">Scanned in place. No upload, no shadow copy, no hidden service.</text>
+
+  <rect x="760" y="876" width="760" height="86" rx="18" fill="#0d172b" stroke="#213553"/>
+  <text x="784" y="906" class="cardtitle">Hard guarantees</text>
+  <text x="784" y="932" class="cardbody">No network</text>
+  <text x="896" y="932" class="cardbody">No API keys</text>
+  <text x="1016" y="932" class="cardbody">No telemetry</text>
+  <text x="1140" y="932" class="cardbody">Auditable SQLite</text>
+  <text x="1496" y="932" class="tiny" text-anchor="end">AGPL-3.0</text>
+
+  <path d="M405 876 L405 854" class="iconline" marker-end="url(#arrow)"/>
+  <text x="394" y="866" class="tiny" text-anchor="end">scan / diff</text>
+
+  <line x1="80" y1="986" x2="1520" y2="986" stroke="#1c2c47"/>
+  <text x="80" y="1006" class="sub">One core. Two interfaces. Seven client installers. 100% local.</text>
+</svg>

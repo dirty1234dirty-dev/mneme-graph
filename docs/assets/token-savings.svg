@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-label="Measured MnemeGraph token savings">
+
+<style>
+  .title { font: 700 54px/1.1 Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef4ff; letter-spacing: -1.2px; }
+  .subtitle { font: 400 19px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fa2c4; }
+  .eyebrow { font: 600 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; letter-spacing: 2.4px; }
+  .task { font: 600 20px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef4ff; }
+  .query { font: 400 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #8fa2c4; }
+  .value { font: 600 13px ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .amber { fill: #ffb86b; }
+  .teal { fill: #48e0bf; }
+  .saved { font: 700 18px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; }
+  .savednote { font: 400 9px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fa2c4; letter-spacing: .2px; }
+  .badge { fill: #48e0bf; fill-opacity: .10; stroke: #48e0bf; stroke-opacity: .35; }
+  .grid { stroke: #22304d; stroke-width: 1; }
+  .tick { font: 500 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #8fa2c4; }
+  .link { stroke: #48e0bf; stroke-width: 2; stroke-opacity: .55; stroke-dasharray: 4 5; }
+  .legend { font: 500 14px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fa2c4; }
+  .footer { font: 500 15px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fa2c4; }
+  .footer b { fill: #eef4ff; }
+</style>
+<rect width="1600" height="980" fill="#090f1e"/>
+<defs>
+  <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+    <stop offset="0" stop-color="#17325a" stop-opacity=".75"/>
+    <stop offset="1" stop-color="#090f1e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accent" x1="0" x2="1">
+    <stop offset="0" stop-color="#48e0bf"/>
+    <stop offset="1" stop-color="#9b8cff"/>
+  </linearGradient>
+</defs>
+<rect width="1600" height="980" fill="url(#glow)"/>
+<rect x="48" y="42" width="1504" height="896" rx="30" fill="#101a30" stroke="#1d2c49"/>
+
+<text x="78" y="112" class="eyebrow">MEASURED, NOT ESTIMATED</text>
+<text x="78" y="172" class="title">Surgical context, 92.5% fewer tokens</text>
+<text x="78" y="207" class="subtitle">One MnemeGraph pack versus grepping and reading every matched file in full.</text>
+
+<g transform="translate(1010,100)">
+  <circle cx="10" cy="0" r="6" fill="#ffb86b"/><text x="28" y="5" class="legend">grep + read</text>
+  <circle cx="178" cy="0" r="6" fill="#48e0bf"/><text x="196" y="5" class="legend">MnemeGraph pack</text>
+  <line x1="390" y1="0" x2="414" y2="0" stroke="#8fa2c4" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="426" y="5" class="legend">whole repo</text>
+</g>
+
+<rect x="78" y="228" width="306" height="34" rx="10" fill="#0d172b" stroke="#233657"/>
+<text x="94" y="250" class="tick">corpus: 12 files · 140 symbols</text>
+<text x="1450" y="250" class="tick" text-anchor="end">log scale · tokens = ceil(chars / 4)</text>
+
+<line x1="575.0" y1="220" x2="575.0" y2="792" class="grid"/><text x="575.0" y="826" class="tick" text-anchor="middle">1,000</text><line x1="730.0" y1="220" x2="730.0" y2="792" class="grid"/><text x="730.0" y="826" class="tick" text-anchor="middle">2,000</text><line x1="935.0" y1="220" x2="935.0" y2="792" class="grid"/><text x="935.0" y="826" class="tick" text-anchor="middle">5,000</text><line x1="1090.0" y1="220" x2="1090.0" y2="792" class="grid"/><text x="1090.0" y="826" class="tick" text-anchor="middle">10,000</text><line x1="1245.0" y1="220" x2="1245.0" y2="792" class="grid"/><text x="1245.0" y="826" class="tick" text-anchor="middle">20,000</text>
+<line x1="1321.8" y1="220" x2="1321.8" y2="792" stroke="#8fa2c4" stroke-width="2" stroke-dasharray="5 6" stroke-opacity=".7"/>
+<rect x="1255.8" y="180" width="132" height="27" rx="9" fill="#0d172b" stroke="#2a3b5c"/>
+<text x="1321.8" y="198" class="tick" text-anchor="middle">repo 28,203</text>
+
+<g><text x="70" y="274" class="task">Context Pack</text><text x="70" y="298" class="query">context pack token budget memory</text><line x1="1155.9" y1="270" x2="599.2" y2="270" class="link"/><circle cx="1155.9" cy="270" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1155.9" cy="270" r="5.5" fill="#ffb86b"/><circle cx="599.2" cy="270" r="5.5" fill="#48e0bf"/><text x="1155.9" y="252" class="value amber" text-anchor="middle">13,429</text><text x="599.2" y="304" class="value teal" text-anchor="middle">1,114</text><rect x="1444" y="245" width="104" height="50" rx="13" class="badge"/><text x="1496" y="274" class="saved" text-anchor="middle">91.7%</text><text x="1496" y="290" class="savednote" text-anchor="middle">fewer vs grep</text></g><g><text x="70" y="366" class="task">Index Sync</text><text x="70" y="390" class="query">incremental sync changed files hash</text><line x1="1182.3" y1="362" x2="610.1" y2="362" class="link"/><circle cx="1182.3" cy="362" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1182.3" cy="362" r="5.5" fill="#ffb86b"/><circle cx="610.1" cy="362" r="5.5" fill="#48e0bf"/><text x="1182.3" y="344" class="value amber" text-anchor="middle">15,110</text><text x="610.1" y="396" class="value teal" text-anchor="middle">1,170</text><rect x="1444" y="337" width="104" height="50" rx="13" class="badge"/><text x="1496" y="366" class="saved" text-anchor="middle">92.3%</text><text x="1496" y="382" class="savednote" text-anchor="middle">fewer vs grep</text></g><g><text x="70" y="458" class="task">Layered Memory</text><text x="70" y="482" class="query">layered memory dedupe consolidate layer</text><line x1="1167.3" y1="454" x2="583.8" y2="454" class="link"/><circle cx="1167.3" cy="454" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1167.3" cy="454" r="5.5" fill="#ffb86b"/><circle cx="583.8" cy="454" r="5.5" fill="#48e0bf"/><text x="1167.3" y="436" class="value amber" text-anchor="middle">14,129</text><text x="583.8" y="488" class="value teal" text-anchor="middle">1,040</text><rect x="1444" y="429" width="104" height="50" rx="13" class="badge"/><text x="1496" y="458" class="saved" text-anchor="middle">92.6%</text><text x="1496" y="474" class="savednote" text-anchor="middle">fewer vs grep</text></g><g><text x="70" y="550" class="task">Client Install</text><text x="70" y="574" class="query">install MCP client config backup</text><line x1="1061.6" y1="546" x2="593.5" y2="546" class="link"/><circle cx="1061.6" cy="546" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1061.6" cy="546" r="5.5" fill="#ffb86b"/><circle cx="593.5" cy="546" r="5.5" fill="#48e0bf"/><text x="1061.6" y="528" class="value amber" text-anchor="middle">8,808</text><text x="593.5" y="580" class="value teal" text-anchor="middle">1,086</text><rect x="1444" y="521" width="104" height="50" rx="13" class="badge"/><text x="1496" y="550" class="saved" text-anchor="middle">87.7%</text><text x="1496" y="566" class="savednote" text-anchor="middle">fewer vs grep</text></g><g><text x="70" y="642" class="task">Impact Analysis</text><text x="70" y="666" class="query">impact callers callees affected files</text><line x1="1198.4" y1="638" x2="604.5" y2="638" class="link"/><circle cx="1198.4" cy="638" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1198.4" cy="638" r="5.5" fill="#ffb86b"/><circle cx="604.5" cy="638" r="5.5" fill="#48e0bf"/><text x="1198.4" y="620" class="value amber" text-anchor="middle">16,241</text><text x="604.5" y="672" class="value teal" text-anchor="middle">1,141</text><rect x="1444" y="613" width="104" height="50" rx="13" class="badge"/><text x="1496" y="642" class="saved" text-anchor="middle">93.0%</text><text x="1496" y="658" class="savednote" text-anchor="middle">fewer vs grep</text></g><g><text x="70" y="734" class="task">Symbol Search</text><text x="70" y="758" class="query">FTS5 search symbols fallback LIKE</text><line x1="1268.0" y1="730" x2="610.3" y2="730" class="link"/><circle cx="1268.0" cy="730" r="10" fill="#ffb86b" fill-opacity="0.16"/><circle cx="1268.0" cy="730" r="5.5" fill="#ffb86b"/><circle cx="610.3" cy="730" r="5.5" fill="#48e0bf"/><text x="1268.0" y="712" class="value amber" text-anchor="middle">22,163</text><text x="610.3" y="764" class="value teal" text-anchor="middle">1,171</text><rect x="1444" y="705" width="104" height="50" rx="13" class="badge"/><text x="1496" y="734" class="saved" text-anchor="middle">94.7%</text><text x="1496" y="750" class="savednote" text-anchor="middle">fewer vs grep</text></g>
+
+<text x="70" y="826" class="tick">tokens</text>
+<line x1="78" y1="862" x2="1522" y2="862" stroke="#22304d"/>
+<text x="100" y="898" class="footer">Aggregate: <tspan fill="#48e0bf" font-weight="700">92.5% fewer tokens</tspan> and <tspan fill="#48e0bf" font-weight="700">82.9% fewer tool calls</tspan> (6 vs 35).</text>
+<text x="100" y="924" class="footer">Mean pack: <tspan fill="#eef4ff" font-weight="700">1,120 tokens</tspan> · budget 1,200 · generated 2026-12-13 · Python 3.12.10 · <tspan fill="#48e0bf">github.com/dirty1234dirty-dev/mneme-graph</tspan></text>
+<rect x="78" y="872" width="6" height="56" rx="3" fill="url(#accent)"/>
+</svg>

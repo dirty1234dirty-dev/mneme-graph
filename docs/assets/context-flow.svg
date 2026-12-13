@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">MnemeGraph context flow</title>
+  <desc id="flowDesc">A task is synced, ranked, expanded through the code graph, merged with layered memory, trimmed to a hard token budget, and returned with file line ranges.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#153056" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#090f1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#48e0bf"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#48e0bf" fill-opacity=".85"/>
+    </marker>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#2e4a74" opacity=".25"/>
+    </pattern>
+    <style>
+      .kicker { font: 700 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; letter-spacing: 3px; }
+      .title { font: 750 46px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f7ff; letter-spacing: -1px; }
+      .sub { font: 400 17px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #93a6c6; }
+      .tasklabel { font: 700 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7f94b6; letter-spacing: 2px; }
+      .tasktext { font: 600 22px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #eaf3ff; }
+      .chip { font: 600 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; }
+      .num { font: 800 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #07121f; }
+      .steptitle { font: 700 18px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef5ff; }
+      .stepbody { font: 400 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #91a5c6; }
+      .mono { font: 500 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #c6d7f2; }
+      .tiny { font: 500 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7f94b6; }
+      .card { fill: #101a30; stroke: #263d5e; }
+      .iconline { stroke: #48e0bf; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#090f1e"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect x="48" y="38" width="1504" height="824" rx="30" fill="none" stroke="#1b2b47"/>
+
+  <text x="80" y="104" class="kicker">ONE CALL, SURGICAL CONTEXT</text>
+  <text x="80" y="158" class="title">From task to a pack you can act on</text>
+  <text x="80" y="188" class="sub">Retrieve the smallest set of code, links, and decisions that explains the change.</text>
+
+  <rect x="80" y="216" width="1440" height="82" rx="20" fill="#0d1a2f" stroke="#285078"/>
+  <text x="104" y="243" class="tasklabel">TASK · ONE MCP CALL</text>
+  <text x="104" y="276" class="tasktext">Fix budget overflow in ContextPacker.pack</text>
+  <rect x="1330" y="236" width="166" height="38" rx="12" fill="#102a31" stroke="#2b5d58"/>
+  <text x="1413" y="260" class="chip" text-anchor="middle">auto-sync</text>
+
+  <path d="M800 298 L800 316 L190 316 L190 338" class="iconline" marker-end="url(#arrow)"/>
+  <text x="810" y="312" class="tiny">budgeted in one response</text>
+
+  <g>
+    <rect x="80" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="112" cy="376" r="15" fill="#48e0bf"/>
+    <text x="112" y="381" class="num" text-anchor="middle">1</text>
+    <text x="138" y="382" class="steptitle">Sync</text>
+    <path d="M104 416 L126 416 M115 405 L115 427 M136 410 L148 422 M148 410 L136 422" class="iconline"/>
+    <text x="104" y="454" class="stepbody">size + mtime check,</text>
+    <text x="104" y="476" class="stepbody">SHA-256 only when</text>
+    <text x="104" y="498" class="stepbody">the file changed.</text>
+    <text x="104" y="542" class="mono">skip unchanged</text>
+    <text x="104" y="566" class="tiny">hash only on change</text>
+  </g>
+
+  <line x1="300" y1="472" x2="320" y2="472" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="324" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="356" cy="376" r="15" fill="#48e0bf"/>
+    <text x="356" y="381" class="num" text-anchor="middle">2</text>
+    <text x="382" y="382" class="steptitle">Rank</text>
+    <path d="M348 418 L348 446 M362 412 L362 446 M376 422 L376 446 M390 406 L390 446 M344 446 L394 446" class="iconline"/>
+    <text x="348" y="478" class="stepbody">FTS5 prefix search</text>
+    <text x="348" y="500" class="stepbody">with LIKE fallback;</text>
+    <text x="348" y="522" class="stepbody">name, doc, path, code.</text>
+    <text x="348" y="562" class="mono">top seeds</text>
+  </g>
+
+  <line x1="544" y1="472" x2="564" y2="472" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="568" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="600" cy="376" r="15" fill="#9b8cff"/>
+    <text x="600" y="381" class="num" text-anchor="middle">3</text>
+    <text x="626" y="382" class="steptitle">Expand</text>
+    <circle cx="612" cy="420" r="5" fill="#48e0bf"/><circle cx="600" cy="442" r="4" fill="#8fa2c4"/><circle cx="626" cy="438" r="4" fill="#8fa2c4"/>
+    <path d="M612 425 L600 438 M612 425 L626 434" class="iconline"/>
+    <text x="592" y="478" class="stepbody">1-hop callers and</text>
+    <text x="592" y="500" class="stepbody">callees around the</text>
+    <text x="592" y="522" class="stepbody">six best seeds.</text>
+    <text x="592" y="562" class="mono">graph links</text>
+  </g>
+
+  <line x1="788" y1="472" x2="808" y2="472" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="812" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="844" cy="376" r="15" fill="#9b8cff"/>
+    <text x="844" y="381" class="num" text-anchor="middle">4</text>
+    <text x="870" y="382" class="steptitle">Recall</text>
+    <path d="M834 410 L854 410 L854 444 L834 444 Z M834 420 L854 420 M834 430 L854 430" class="iconline"/>
+    <text x="836" y="478" class="stepbody">layered memory, scored</text>
+    <text x="836" y="500" class="stepbody">by layer, match, trust,</text>
+    <text x="836" y="522" class="stepbody">recency, and use.</text>
+    <text x="836" y="562" class="mono">L2/L3 first</text>
+  </g>
+
+  <line x1="1032" y1="472" x2="1052" y2="472" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="1056" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="1088" cy="376" r="15" fill="#ffb86b"/>
+    <text x="1088" y="381" class="num" text-anchor="middle">5</text>
+    <text x="1114" y="382" class="steptitle">Budget</text>
+    <path d="M1080 414 L1128 414 M1080 426 L1120 426 M1080 438 L1128 438" class="iconline"/>
+    <text x="1080" y="478" class="stepbody">trim at line breaks;</text>
+    <text x="1080" y="500" class="stepbody">reserve memory, links,</text>
+    <text x="1080" y="522" class="stepbody">and footer upfront.</text>
+    <text x="1080" y="562" class="mono">hard cap</text>
+  </g>
+
+  <line x1="1276" y1="472" x2="1296" y2="472" class="iconline" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="1300" y="340" width="220" height="266" rx="20" class="card"/>
+    <circle cx="1332" cy="376" r="15" fill="#ffb86b"/>
+    <text x="1332" y="381" class="num" text-anchor="middle">6</text>
+    <text x="1358" y="382" class="steptitle">Return</text>
+    <path d="M1324 410 L1350 410 L1350 446 L1324 446 Z M1330 422 L1344 422 M1330 432 L1340 432" class="iconline"/>
+    <text x="1324" y="478" class="stepbody">exact file:line ranges,</text>
+    <text x="1324" y="500" class="stepbody">graph links, memories,</text>
+    <text x="1324" y="522" class="stepbody">and next actions.</text>
+    <text x="1324" y="562" class="mono">agent-ready</text>
+  </g>
+
+  <text x="80" y="662" class="tasklabel">TOKEN SPLIT · DEFAULT 1,200</text>
+  <rect x="80" y="676" width="990" height="54" rx="14" fill="#0c1a2c" stroke="#25395a"/>
+  <rect x="86" y="682" width="244" height="42" rx="10" fill="#ffb86b" fill-opacity=".85"/>
+  <rect x="334" y="682" width="730" height="42" rx="10" fill="#48e0bf" fill-opacity=".82"/>
+  <text x="208" y="709" class="num" text-anchor="middle">MEMORY ≤ 300</text>
+  <text x="699" y="709" class="num" text-anchor="middle">CODE + LINKS + FOOTER ≤ 900</text>
+
+  <g transform="translate(1110,660)">
+    <rect width="410" height="84" rx="16" fill="#0d1a2f" stroke="#2b466b"/>
+    <text x="20" y="30" class="tiny">MEAN PACK · MEASURED</text>
+    <text x="20" y="64" class="title" font-size="30">1,120 tokens</text>
+    <text x="390" y="64" class="tiny" text-anchor="end">≤ 1,200 hard cap</text>
+  </g>
+
+  <line x1="80" y1="780" x2="1520" y2="780" stroke="#1c2c47"/>
+  <text x="80" y="810" class="sub">No whole-file dump. Every section carries a path, a line range, and a reason to be in the pack.</text>
+  <text x="80" y="838" class="tiny">Budget is enforced after graph links and footer are added, so the reported pack never silently exceeds it.</text>
+</svg>

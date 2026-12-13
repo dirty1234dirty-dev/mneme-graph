@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" role="img" aria-labelledby="memTitle memDesc">
+  <title id="memTitle">MnemeGraph layered memory</title>
+  <desc id="memDesc">Four memory layers from episodes to SOPs, with hash dedupe, recall scoring, consolidation, and archival instead of hard deletes.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#153056" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#090f1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="promote" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8fa2c4" stop-opacity=".25"/>
+      <stop offset=".5" stop-color="#48e0bf" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <marker id="up" markerWidth="10" markerHeight="10" refX="5" refY="2" orient="auto">
+      <path d="M0,10 L5,0 L10,10 Z" fill="#9b8cff"/>
+    </marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#48e0bf" fill-opacity=".85"/>
+    </marker>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#2e4a74" opacity=".24"/>
+    </pattern>
+    <style>
+      .kicker { font: 700 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; letter-spacing: 3px; }
+      .title { font: 750 46px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f7ff; letter-spacing: -1px; }
+      .sub { font: 400 17px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #93a6c6; }
+      .layer { font: 800 30px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #07121f; }
+      .layertitle { font: 700 20px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f7ff; }
+      .layerbody { font: 400 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #b7c6dd; }
+      .mono { font: 500 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #d7e4f8; }
+      .bandlabel { font: 700 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6f85a8; letter-spacing: 2.2px; }
+      .step { font: 700 18px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef5ff; }
+      .stepbody { font: 400 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #91a5c6; }
+      .chip { font: 600 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cfe0f8; }
+      .tiny { font: 500 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7f94b6; }
+      .card { fill: #101a30; stroke: #263d5e; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="950" fill="#090f1e"/>
+  <rect width="1600" height="950" fill="url(#glow)"/>
+  <rect width="1600" height="950" fill="url(#dots)"/>
+  <rect x="48" y="38" width="1504" height="874" rx="30" fill="none" stroke="#1b2b47"/>
+
+  <text x="80" y="104" class="kicker">LAYERED, DEDUPED, TRACEABLE</text>
+  <text x="80" y="158" class="title">Memory that compounds instead of piling up</text>
+  <text x="80" y="188" class="sub">Four layers, one scoring model, archive-only lifecycle. No hard deletes, no invisible state.</text>
+
+  <text x="80" y="236" class="bandlabel">MEMORY STACK · HIGHER LAYERS OUTRANK LOWER ONES</text>
+  <text x="780" y="236" class="bandlabel" text-anchor="end">PROMOTION</text>
+  <path d="M792 690 L792 270" stroke="url(#promote)" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#up)"/>
+  <text x="806" y="500" class="tiny" transform="rotate(-90 806 500)">repeated use · explicit remember · consolidation</text>
+
+  <g>
+    <rect x="80" y="252" width="690" height="104" rx="20" fill="#9b8cff" fill-opacity=".14" stroke="#5b4fb0"/>
+    <rect x="80" y="252" width="104" height="104" rx="20" fill="#9b8cff"/>
+    <text x="132" y="312" class="layer" text-anchor="middle">L3</text>
+    <text x="212" y="288" class="layertitle">SOP / skill</text>
+    <text x="212" y="314" class="layerbody">Repeatable procedures the agent should execute</text>
+    <text x="212" y="335" class="layerbody">the same way every time.</text>
+    <text x="616" y="335" class="mono" text-anchor="end">weight 4.0</text>
+  </g>
+
+  <g>
+    <rect x="80" y="368" width="690" height="104" rx="20" fill="#48e0bf" fill-opacity=".12" stroke="#2c7269"/>
+    <rect x="80" y="368" width="104" height="104" rx="20" fill="#48e0bf"/>
+    <text x="132" y="428" class="layer" text-anchor="middle">L2</text>
+    <text x="212" y="404" class="layertitle">Decision / pattern</text>
+    <text x="212" y="430" class="layerbody">Why the codebase is the way it is: tradeoffs,</text>
+    <text x="212" y="451" class="layerbody">conventions, architecture choices.</text>
+    <text x="616" y="451" class="mono" text-anchor="end">weight 3.2</text>
+  </g>
+
+  <g>
+    <rect x="80" y="484" width="690" height="104" rx="20" fill="#ffb86b" fill-opacity=".12" stroke="#7a5a2d"/>
+    <rect x="80" y="484" width="104" height="104" rx="20" fill="#ffb86b"/>
+    <text x="132" y="544" class="layer" text-anchor="middle">L1</text>
+    <text x="212" y="520" class="layertitle">Fact</text>
+    <text x="212" y="546" class="layerbody">Durable project truths: paths, versions, invariants,</text>
+    <text x="212" y="567" class="layerbody">owners, external constraints.</text>
+    <text x="616" y="567" class="mono" text-anchor="end">weight 2.0</text>
+  </g>
+
+  <g>
+    <rect x="80" y="600" width="690" height="104" rx="20" fill="#8fa2c4" fill-opacity=".10" stroke="#3d5376"/>
+    <rect x="80" y="600" width="104" height="104" rx="20" fill="#8fa2c4"/>
+    <text x="132" y="660" class="layer" text-anchor="middle">L0</text>
+    <text x="212" y="636" class="layertitle">Episode</text>
+    <text x="212" y="662" class="layerbody">Compressed raw events with enough evidence to</text>
+    <text x="212" y="683" class="layerbody">drill back down when it matters.</text>
+    <text x="616" y="683" class="mono" text-anchor="end">weight 1.0</text>
+  </g>
+
+  <text x="830" y="236" class="bandlabel">LIFECYCLE</text>
+
+  <rect x="830" y="252" width="690" height="452" rx="24" class="card"/>
+  <g>
+    <circle cx="872" cy="292" r="17" fill="#48e0bf"/>
+    <text x="872" y="298" class="layer" font-size="13" text-anchor="middle">1</text>
+    <text x="904" y="290" class="step">Remember</text>
+    <text x="904" y="314" class="stepbody">Explicit durable fact, decision, pattern, or SOP.</text>
+    <line x1="872" y1="320" x2="872" y2="344" class="tiny" stroke="#2b466b"/>
+  </g>
+  <g>
+    <circle cx="872" cy="366" r="17" fill="#48e0bf"/>
+    <text x="872" y="372" class="layer" font-size="13" text-anchor="middle">2</text>
+    <text x="904" y="364" class="step">Hash dedupe</text>
+    <text x="904" y="388" class="stepbody">sha256(normalized body) → merge tags, trust, source.</text>
+    <line x1="872" y1="394" x2="872" y2="418" class="tiny" stroke="#2b466b"/>
+  </g>
+  <g>
+    <circle cx="872" cy="440" r="17" fill="#ffb86b"/>
+    <text x="872" y="446" class="layer" font-size="13" text-anchor="middle">3</text>
+    <text x="904" y="438" class="step">Recall score</text>
+    <text x="904" y="462" class="stepbody">layer weight + confidence + matches + recency + use.</text>
+    <line x1="872" y1="468" x2="872" y2="492" class="tiny" stroke="#2b466b"/>
+  </g>
+  <g>
+    <circle cx="872" cy="514" r="17" fill="#9b8cff"/>
+    <text x="872" y="520" class="layer" font-size="13" text-anchor="middle">4</text>
+    <text x="904" y="512" class="step">Consolidate</text>
+    <text x="904" y="536" class="stepbody">Merge duplicate titles within a layer and kind.</text>
+    <line x1="872" y1="542" x2="872" y2="566" class="tiny" stroke="#2b466b"/>
+  </g>
+  <g>
+    <circle cx="872" cy="588" r="17" fill="#8fa2c4"/>
+    <text x="872" y="594" class="layer" font-size="13" text-anchor="middle">5</text>
+    <text x="904" y="586" class="step">Archive</text>
+    <text x="904" y="610" class="stepbody">Stale, unused low-confidence L1 facts become archived.</text>
+    <text x="904" y="638" class="tiny">forget = archived=1 · export keeps the record · nothing vanishes</text>
+  </g>
+
+  <text x="830" y="744" class="bandlabel">RECALL SIGNALS</text>
+  <g transform="translate(830,760)">
+    <rect width="126" height="34" rx="10" fill="#0e1d34" stroke="#2b466b"/>
+    <text x="63" y="22" class="chip" text-anchor="middle">layer weight</text>
+    <rect x="138" width="112" height="34" rx="10" fill="#0e1d34" stroke="#2b466b"/>
+    <text x="194" y="22" class="chip" text-anchor="middle">confidence</text>
+    <rect x="262" width="150" height="34" rx="10" fill="#0e1d34" stroke="#2b466b"/>
+    <text x="337" y="22" class="chip" text-anchor="middle">title / tag match</text>
+    <rect x="424" width="100" height="34" rx="10" fill="#0e1d34" stroke="#2b466b"/>
+    <text x="474" y="22" class="chip" text-anchor="middle">recency</text>
+    <rect x="536" width="130" height="34" rx="10" fill="#0e1d34" stroke="#2b466b"/>
+    <text x="601" y="22" class="chip" text-anchor="middle">usage count</text>
+  </g>
+
+  <rect x="80" y="804" width="1440" height="64" rx="16" fill="#0c1a2c" stroke="#285a5c"/>
+  <text x="104" y="832" class="stepbody">Dedupe key: <tspan class="mono">sha256(normalized body)</tspan> · stable id: <tspan class="mono">mem_&lt;hash12&gt;</tspan></text>
+  <text x="104" y="854" class="stepbody">Stale rule: L1 · unused · confidence &lt; 0.7 · older than 180 days → archive. Retention is visible in exports.</text>
+  <text x="1496" y="839" class="tiny" text-anchor="end">no hard deletes</text>
+  <text x="1496" y="856" class="tiny" text-anchor="end">AGPL-3.0</text>
+
+  <line x1="80" y1="888" x2="1520" y2="888" stroke="#1c2c47"/>
+</svg>

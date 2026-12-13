@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" role="img" aria-labelledby="clientTitle clientDesc">
+  <title id="clientTitle">MnemeGraph client integration</title>
+  <desc id="clientDesc">One MCP stdio server with nine tools and an installer that wires Qoder, Claude Code, Cursor, Gemini CLI, VS Code, OpenCode, Codex, or any MCP client.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#153056" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#090f1e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#2e4a74" opacity=".24"/>
+    </pattern>
+    <style>
+      .kicker { font: 700 12px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; letter-spacing: 3px; }
+      .title { font: 750 46px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f7ff; letter-spacing: -1px; }
+      .sub { font: 400 17px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #93a6c6; }
+      .bandlabel { font: 700 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6f85a8; letter-spacing: 2.2px; }
+      .servertitle { font: 700 22px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef5ff; }
+      .serverbody { font: 400 13px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #91a5c6; }
+      .tool { font: 600 11px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #cfe4ff; }
+      .client { font: 700 19px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #eef5ff; }
+      .path { font: 500 11.5px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #9fb3d3; }
+      .fmt { font: 600 10.5px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #48e0bf; }
+      .tiny { font: 500 11px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7f94b6; }
+      .mono { font: 500 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #48e0bf; }
+      .card { fill: #101a30; stroke: #263d5e; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="950" fill="#090f1e"/>
+  <rect width="1600" height="950" fill="url(#glow)"/>
+  <rect width="1600" height="950" fill="url(#dots)"/>
+  <rect x="48" y="38" width="1504" height="874" rx="30" fill="none" stroke="#1b2b47"/>
+
+  <text x="80" y="104" class="kicker">ONE SERVER · SEVEN FIRST-CLASS ADAPTERS</text>
+  <text x="80" y="158" class="title">Plug into the client you already use</text>
+  <text x="80" y="188" class="sub">The same local MCP server, with validated entry shapes and safe, reversible config writes.</text>
+
+  <rect x="80" y="216" width="1440" height="152" rx="22" fill="#0d1a2f" stroke="#285078"/>
+  <text x="104" y="250" class="servertitle">MCP stdio server</text>
+  <text x="104" y="275" class="serverbody">JSON-RPC 2.0 · protocol negotiation · auto-sync on tool access · read-only tools annotated</text>
+  <text x="1496" y="250" class="fmt" text-anchor="end">2024-11-05 → 2025-06-18</text>
+  <text x="1496" y="272" class="tiny" text-anchor="end">one process per client session</text>
+  <g transform="translate(104,294)">
+    <rect width="133" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="66" y="27" class="tool" text-anchor="middle">mneme_pack</text>
+    <rect x="145" width="133" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="211" y="27" class="tool" text-anchor="middle">mneme_search</text>
+    <rect x="290" width="133" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="356" y="27" class="tool" text-anchor="middle">mneme_impact</text>
+    <rect x="435" width="148" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="509" y="27" class="tool" text-anchor="middle">mneme_remember</text>
+    <rect x="595" width="133" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="661" y="27" class="tool" text-anchor="middle">mneme_recall</text>
+    <rect x="740" width="133" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="806" y="27" class="tool" text-anchor="middle">mneme_status</text>
+    <rect x="885" width="125" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="947" y="27" class="tool" text-anchor="middle">mneme_index</text>
+    <rect x="1022" width="164" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="1104" y="27" class="tool" text-anchor="middle">mneme_consolidate</text>
+    <rect x="1198" width="138" height="44" rx="11" fill="#102541" stroke="#2b466b"/><text x="1267" y="27" class="tool" text-anchor="middle">mneme_forget</text>
+  </g>
+
+  <rect x="80" y="392" width="1440" height="66" rx="18" fill="#0c1a2c" stroke="#285a5c"/>
+  <text x="104" y="431" class="mono">mneme install --target all --scope user</text>
+  <text x="666" y="431" class="serverbody">idempotent entries · timestamped backups · atomic writes · uninstall removes only this server</text>
+  <text x="1496" y="431" class="tiny" text-anchor="end">or --target qoder|claude|cursor|...</text>
+
+  <text x="80" y="490" class="bandlabel">CLIENTS · CONFIG SHAPES HANDLED BY THE INSTALLER</text>
+
+  <g>
+    <rect x="80" y="508" width="330" height="150" rx="18" class="card"/>
+    <rect x="80" y="508" width="8" height="150" rx="4" fill="#48e0bf"/>
+    <text x="106" y="540" class="client">Qoder</text>
+    <text x="106" y="566" class="path">~/.qoder/settings.json</text>
+    <text x="106" y="594" class="serverbody">mcpServers entry with read tools</text>
+    <text x="106" y="614" class="serverbody">pre-allowed; project scope available.</text>
+    <rect x="106" y="630" width="92" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="152" y="644" class="fmt" text-anchor="middle">JSON · stdio</text>
+  </g>
+
+  <g>
+    <rect x="440" y="508" width="330" height="150" rx="18" class="card"/>
+    <rect x="440" y="508" width="8" height="150" rx="4" fill="#9b8cff"/>
+    <text x="466" y="540" class="client">Claude Code</text>
+    <text x="466" y="566" class="path">~/.claude.json</text>
+    <text x="466" y="594" class="serverbody">mcpServers entry; user or project</text>
+    <text x="466" y="614" class="serverbody">scope, Python executable pinned.</text>
+    <rect x="466" y="630" width="92" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="512" y="644" class="fmt" text-anchor="middle">JSON · stdio</text>
+  </g>
+
+  <g>
+    <rect x="800" y="508" width="330" height="150" rx="18" class="card"/>
+    <rect x="800" y="508" width="8" height="150" rx="4" fill="#ffb86b"/>
+    <text x="826" y="540" class="client">Cursor</text>
+    <text x="826" y="566" class="path">~/.cursor/mcp.json</text>
+    <text x="826" y="594" class="serverbody">mcpServers entry; project scope at</text>
+    <text x="826" y="614" class="serverbody">.cursor/mcp.json.</text>
+    <rect x="826" y="630" width="92" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="872" y="644" class="fmt" text-anchor="middle">JSON · stdio</text>
+  </g>
+
+  <g>
+    <rect x="1160" y="508" width="330" height="150" rx="18" class="card"/>
+    <rect x="1160" y="508" width="8" height="150" rx="4" fill="#48e0bf"/>
+    <text x="1186" y="540" class="client">Gemini CLI</text>
+    <text x="1186" y="566" class="path">~/.gemini/settings.json</text>
+    <text x="1186" y="594" class="serverbody">mcpServers entry; user or project</text>
+    <text x="1186" y="614" class="serverbody">scope, same launcher path.</text>
+    <rect x="1186" y="630" width="92" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="1232" y="644" class="fmt" text-anchor="middle">JSON · stdio</text>
+  </g>
+
+  <g>
+    <rect x="80" y="676" width="330" height="150" rx="18" class="card"/>
+    <rect x="80" y="676" width="8" height="150" rx="4" fill="#9b8cff"/>
+    <text x="106" y="708" class="client">VS Code</text>
+    <text x="106" y="734" class="path">Code/User/mcp.json</text>
+    <text x="106" y="762" class="serverbody">servers entry with type stdio,</text>
+    <text x="106" y="782" class="serverbody">command + args + empty env.</text>
+    <rect x="106" y="798" width="110" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="161" y="812" class="fmt" text-anchor="middle">JSON · servers</text>
+  </g>
+
+  <g>
+    <rect x="440" y="676" width="330" height="150" rx="18" class="card"/>
+    <rect x="440" y="676" width="8" height="150" rx="4" fill="#ffb86b"/>
+    <text x="466" y="708" class="client">OpenCode</text>
+    <text x="466" y="734" class="path">~/.config/opencode/opencode.json</text>
+    <text x="466" y="762" class="serverbody">mcp entry with type local and a</text>
+    <text x="466" y="782" class="serverbody">command array, enabled by default.</text>
+    <rect x="466" y="798" width="110" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="521" y="812" class="fmt" text-anchor="middle">JSON · local</text>
+  </g>
+
+  <g>
+    <rect x="800" y="676" width="330" height="150" rx="18" class="card"/>
+    <rect x="800" y="676" width="8" height="150" rx="4" fill="#48e0bf"/>
+    <text x="826" y="708" class="client">Codex</text>
+    <text x="826" y="734" class="path">~/.codex/config.toml</text>
+    <text x="826" y="762" class="serverbody">Marked mcp_servers block, so</text>
+    <text x="826" y="782" class="serverbody">uninstall never touches your TOML.</text>
+    <rect x="826" y="798" width="110" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="881" y="812" class="fmt" text-anchor="middle">TOML · markers</text>
+  </g>
+
+  <g>
+    <rect x="1160" y="676" width="330" height="150" rx="18" fill="#0e1f35" stroke="#2e5b57"/>
+    <rect x="1160" y="676" width="8" height="150" rx="4" fill="#48e0bf"/>
+    <text x="1186" y="708" class="client">Any MCP client</text>
+    <text x="1186" y="734" class="path">your config file</text>
+    <text x="1186" y="762" class="serverbody">Use a standard stdio entry with the</text>
+    <text x="1186" y="782" class="serverbody">absolute launcher path and --root.</text>
+    <rect x="1186" y="798" width="126" height="20" rx="6" fill="#102a31" stroke="#2b5d58"/>
+    <text x="1249" y="812" class="fmt" text-anchor="middle">JSON-RPC 2.0</text>
+  </g>
+
+  <line x1="80" y1="858" x2="1520" y2="858" stroke="#1c2c47"/>
+  <text x="80" y="884" class="serverbody">Installers never store tokens or secrets. Existing files are copied to <tspan class="mono">*.mneme-bak-&lt;timestamp&gt;</tspan> before any edit.</text>
+  <text x="80" y="906" class="tiny">Project scope uses each client's local config path; user scope uses the home directory. Dry-run is available for every target.</text>
+</svg>

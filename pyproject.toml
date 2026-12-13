@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mneme-graph"
+version = "1.0.0"
+description = "Local code graph + layered memory + token-budgeted context packs for coding agents (MCP/CLI)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "MnemeGraph contributors" }]
+keywords = [
+    "ai", "agent", "coding-agent", "mcp", "model-context-protocol", "code-graph",
+    "knowledge-graph", "code-index", "code-search", "context-engineering",
+    "token-reduction", "token-savings", "memory", "agent-memory", "long-term-memory",
+    "layered-memory", "rag", "local-first", "sqlite", "fts5", "claude-code",
+    "qoder", "cursor", "codex", "opencode", "gemini-cli", "vscode", "copilot",
+    "developer-tools", "static-analysis", "python",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.urls]
+Homepage = "https://github.com/dirty1234dirty-dev/mneme-graph"
+Repository = "https://github.com/dirty1234dirty-dev/mneme-graph"
+Issues = "https://github.com/dirty1234dirty-dev/mneme-graph/issues"
+Changelog = "https://github.com/dirty1234dirty-dev/mneme-graph/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/dirty1234dirty-dev/mneme-graph/tree/main/docs"
+Sponsor = "https://www.olithm.com/me"
+
+[project.scripts]
+mneme = "mneme_graph.cli:main"
+mneme-mcp = "mneme_graph.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["mneme_graph*"]
+
+[tool.setuptools]
+zip-safe = false

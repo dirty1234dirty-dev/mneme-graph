@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a reproducible defect in indexing, search, memory, MCP, the CLI, or a client installer.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove secrets, private repository contents, and personal paths from logs before submitting.
+        For security vulnerabilities, do **not** open an issue; use [private reporting](../security/advisories/new).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the defect and the impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use a minimal synthetic repository. Include the exact commands.
+      placeholder: |
+        1. Create a repository with a single `app.py`
+        2. Run `mneme index`
+        3. Run `mneme pack "..." --budget 800`
+        4. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MnemeGraph version
+      description: Output of `mneme --version` or the commit SHA.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, client, and transport.
+      placeholder: "Windows 11, Python 3.12.10, Cursor, MCP stdio"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Indexing / sync
+        - Parsers
+        - Search / ranking
+        - Context pack / budget
+        - Memory / recall / consolidate
+        - MCP server
+        - CLI
+        - Client installer
+        - Documentation
+        - Benchmark
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste minimal logs. Redact paths, tokens, and customer data.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed secrets, credentials, and private repository contents.
+          required: true
+        - label: This is not a security vulnerability (those go through private reporting).
+          required: true
